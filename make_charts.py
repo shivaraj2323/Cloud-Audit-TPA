@@ -1,0 +1,91 @@
+"""Render all figures from results/*.json into figures/*.png"""
+import json, os
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import audit_scheme as A
+
+S = json.load(open("results/summary.json"))
+os.makedirs("figures", exist_ok=True)
+plt.rcParams.update({"font.size": 9, "axes.grid": True, "grid.alpha": .3, "figure.dpi": 100, "savefig.dpi": 220})
+
+# ---- Fig 1: audit-round cost vs c (both moduli)
+fig, axs = plt.subplots(1, 2, figsize=(9, 3.4), sharey=False)
+for ax, bits in zip(axs, ("1024", "2048")):
+    rows = S["exp2a"][bits]["rows"]; c = [r["c"] for r in rows]
+    for key, lab, mk in (("challenge_ms", "Challenge generation", "o"), ("proof_ms", "Proof generation (CSP)", "s"), ("verify_ms", "Verification (TPA/IV)", "^")):
+        ax.errorbar(c, [r[key + "_mean"] for r in rows], yerr=[r[key + "_std"] for r in rows], marker=mk, ms=4, capsize=2, label=lab)
+    ax.set_title(f"{bits}-bit modulus (mean ± SD over {S['exp2a'][bits]['reps']} runs)", fontsize=9)
+    ax.set_xlabel("Number of sampled blocks c (n = 1000)"); ax.set_ylabel("Time (ms)")
+axs[0].legend(fontsize=7)
+plt.tight_layout(); plt.savefig("figures/fig1_audit_cost.png"); plt.close()
+
+# ---- Fig 2: detection probability
+rows = S["exp2b"]["rows"]; fr = sorted({r["frac"] for r in rows})
+fig, axs = plt.subplots(1, 2, figsize=(9, 3.5))
+ax = axs[0]
+for f in fr:
+    rr = [r for r in rows if r["frac"] == f]; c = [r["c"] for r in rr]
+    emp = np.array([r["emp"] for r in rr]); lo = np.array([r["ci_lo"] for r in rr]); hi = np.array([r["ci_hi"] for r in rr])
+    ax.errorbar(c, emp, yerr=[emp - lo, hi - emp], marker="o", ms=4, capsize=2, label=f"{int(f*100)}% corrupted")
+    cc = np.arange(10, 470, 5); k = int(round(1000 * f))
+    ax.plot(cc, [A.p_detect_exact(1000, k, int(x)) for x in cc], "--", lw=.8, color=ax.lines[-1].get_color() if ax.lines else None, alpha=.6)
+ax.set_xlabel("Number of sampled blocks c"); ax.set_ylabel("Detection probability")
+ax.set_title(f"Empirical ({S['exp2b']['trials']} trials, 95% Wilson CI) vs exact (dashed)", fontsize=9); ax.legend(fontsize=7, loc="lower right")
+ax = axs[1]
+rr = [r for r in rows if r["frac"] == 0.01]; c = [r["c"] for r in rr]
+emp = np.array([r["emp"] for r in rr]); lo = np.array([r["ci_lo"] for r in rr]); hi = np.array([r["ci_hi"] for r in rr])
+cc = np.arange(10, 470, 2)
+ax.plot(cc, [A.p_detect_exact(1000, 10, int(x)) for x in cc], "-", label="Exact (hypergeometric)")
+ax.plot(cc, [A.p_detect_wr(1000, 10, int(x)) for x in cc], "--", label="With-replacement bound $1-0.99^c$")
+ax.errorbar(c, emp, yerr=[emp - lo, hi - emp], fmt="ko", ms=4, capsize=3, label="Empirical (1% corrupted)")
+ax.set_xlabel("Number of sampled blocks c"); ax.set_ylabel("Detection probability"); ax.set_title("1% corruption: bound vs exact", fontsize=9); ax.legend(fontsize=7, loc="lower right")
+plt.tight_layout(); plt.savefig("figures/fig2_detection.png"); plt.close()
+
+# ---- Fig 3: trust trajectories (crypto path), mean ± SD, with analytic expectation
+raw = json.load(open("results/exp4_trust.json")); P = raw["params"]
+fig, ax = plt.subplots(figsize=(6.6, 3.8)); t = np.arange(1, P["rounds"] + 1)
+labels = {"honest_0": "Honest TPA (0%)", "collude_10": "Colluding 10%", "collude_30": "Colluding 30%", "collude_60": "Colluding 60%"}
+for tag, lab in labels.items():
+    H = np.array([r["history"] for r in raw["scenarios"][tag]["runs"]]); m, s = H.mean(0), H.std(0, ddof=1)
+    l, = ax.plot(t, m, label=f"{lab} (mean, N={len(H)})"); ax.fill_between(t, m - s, np.minimum(m + s, 1.0), alpha=.15, color=l.get_color())
+    q = S["exp4"]["scen"][tag]["q_per_spotcheck"]
+    ax.plot(t, (1 - q) + q * (1 - P["alpha"] * P["p_spot"]) ** t, ":", color=l.get_color(), lw=1)
+ax.axhline(P["theta"], color="r", ls="--", lw=1, label=f"Flag threshold θ = {P['theta']}")
+ax.plot([], [], "k:", label="Analytic E[Tr_t] (Prop. 3)")
+ax.set_xlabel("Audit round"); ax.set_ylabel("TPA trust score"); ax.set_ylim(0.1, 1.05); ax.legend(fontsize=7, loc="lower left")
+plt.tight_layout(); plt.savefig("figures/fig3_trust.png"); plt.close()
+
+# ---- Fig 4: sensitivity
+b = S["exp4b"]["sweeps"]
+fig, axs = plt.subplots(2, 3, figsize=(9.6, 5.6))
+spec = [("theta", "Flag threshold θ"), ("p_spot", "Spot-check probability"), ("alpha", "EWMA learning rate α"),
+        ("c", "Sample size c of the IV (n = 400)"), ("f", "Corrupted fraction f"), ("n", "File size n (c = 60)")]
+cases = [("colluding", .10, "colluding 10%"), ("colluding", .30, "colluding 30%"), ("colluding", .60, "colluding 60%"), ("colluding", 1.0, "colluding 100%"),
+         ("honest_under_corruption", 1.0, "HONEST TPA, CSP corrupts every round (false flag)")]
+for ax, (param, lab) in zip(axs.ravel(), spec):
+    for mode, rho, name in cases:
+        rr = sorted([r for r in b if r["param"] == param and r["mode"] == mode and r["rho"] == rho], key=lambda r: r["value"])
+        ax.plot([r["value"] for r in rr], [r["p_flag"] for r in rr], marker="o", ms=3, ls="--" if mode != "colluding" else "-",
+                color="k" if mode != "colluding" else None, label=name)
+    ax.set_xlabel(lab); ax.set_ylabel("P(flagged within 60 rounds)"); ax.set_ylim(-.03, 1.03)
+    if param in ("p_spot", "alpha"): ax.set_xscale("log")
+axs[0, 0].legend(fontsize=6)
+plt.tight_layout(); plt.savefig("figures/fig4_sensitivity.png"); plt.close()
+
+# ---- Fig 5: baselines
+rows = S["exp5"]["rows"]; schemes = []
+for r in rows:
+    if r["scheme"] not in schemes: schemes.append(r["scheme"])
+short = {s: s.split(" ")[0] + " " + " ".join(s.split(" ")[1:3]) for s in schemes}
+fig, axs = plt.subplots(1, 2, figsize=(9.6, 3.6)); w = .27
+for j, rho in enumerate((0.3, 0.6, 1.0)):
+    rr = [next(r for r in rows if r["scheme"] == s and r["rho"] == rho) for s in schemes]; x = np.arange(len(schemes)) + (j - 1) * w
+    axs[0].bar(x, [r["false_pass_rate"] for r in rr], w, label=f"ρ = {rho}")
+    axs[1].bar(x, [r["p_flag"] for r in rr], w, yerr=[[r["p_flag"] - r["ci_lo"] for r in rr], [r["ci_hi"] - r["p_flag"] for r in rr]], capsize=2, label=f"ρ = {rho}")
+for ax, yl in zip(axs, ("Accepted false-pass rate (collusion rounds)", "P(colluder flagged within 60 rounds)")):
+    ax.set_xticks(np.arange(len(schemes))); ax.set_xticklabels([s.split(" ")[0] for s in schemes]); ax.set_ylabel(yl); ax.set_xlabel("Scheme (see Table 12)")
+axs[0].legend(fontsize=7)
+plt.tight_layout(); plt.savefig("figures/fig5_baseline.png"); plt.close()
+print("figures written")
