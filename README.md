@@ -35,3 +35,25 @@ Seeds: Exp1 100+r, Exp2a 200+r, Exp2b `"300|frac|c|trial"`, Exp3 400+r, Exp4 100
 
 ## Known limitations of the prototype
 Blocks are small integers; challenge coefficients are 16-bit; no CRT; the small-exponent batch test lacks the safe-prime / QR safeguards of a hardened protocol; the committee baseline abstracts only the audit-redundancy of [11]; no BLS instantiation; no network measurements.
+
+## Experimental Log Provenance
+
+1. Historical Run – Linux / Intel Xeon
+   log_exp1_2048.txt
+   log_exp2a_2048.txt
+   log_exp3_2048.txt
+   log_timing.txt
+
+   Note: These logs belong to an earlier execution.
+   Their numerical results do not fully match the
+   manuscript results.
+
+2. Manuscript Results – Windows 10 / Intel Core i7-6600U
+   Numerical results are available in:
+   results/summary.json
+   results/exp1_taggen_2048.json
+   results/exp2a_cost_2048.json
+   results/exp3_batch_2048.json
+
+   These JSON files are used to reproduce the
+   numerical results reported in the manuscript.
