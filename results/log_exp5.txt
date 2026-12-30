@@ -1,0 +1,18 @@
+rho=0.3 S0 single TPA, no accountability [1-3]               cost=1.00 FP=1.000 flag=0.000
+rho=0.3 S1 proposed (theta=0.4)                              cost=1.25 FP=0.757 flag=0.029
+rho=0.3 S2 proposed (theta=0.7)                              cost=1.25 FP=0.762 flag=0.667
+rho=0.3 S3 proposed, IV every round (theta=0.4)              cost=2.00 FP=0.035 flag=0.263
+rho=0.3 S4a committee m=3 majority (BDPA-style abstraction [ cost=3.00 FP=0.072 flag=0.203
+rho=0.3 S4b committee m=5 majority (BDPA-style abstraction [ cost=5.00 FP=0.007 flag=0.297
+rho=0.6 S0 single TPA, no accountability [1-3]               cost=1.00 FP=1.000 flag=0.000
+rho=0.6 S1 proposed (theta=0.4)                              cost=1.25 FP=0.759 flag=0.539
+rho=0.6 S2 proposed (theta=0.7)                              cost=1.25 FP=0.757 flag=0.988
+rho=0.6 S3 proposed, IV every round (theta=0.4)              cost=2.00 FP=0.036 flag=0.997
+rho=0.6 S4a committee m=3 majority (BDPA-style abstraction [ cost=3.00 FP=0.071 flag=0.996
+rho=0.6 S4b committee m=5 majority (BDPA-style abstraction [ cost=5.00 FP=0.007 flag=0.999
+rho=1.0 S0 single TPA, no accountability [1-3]               cost=1.00 FP=1.000 flag=0.000
+rho=1.0 S1 proposed (theta=0.4)                              cost=1.25 FP=0.761 flag=0.996
+rho=1.0 S2 proposed (theta=0.7)                              cost=1.25 FP=0.759 flag=1.000
+rho=1.0 S3 proposed, IV every round (theta=0.4)              cost=2.00 FP=0.036 flag=1.000
+rho=1.0 S4a committee m=3 majority (BDPA-style abstraction [ cost=3.00 FP=0.069 flag=1.000
+rho=1.0 S4b committee m=5 majority (BDPA-style abstraction [ cost=5.00 FP=0.007 flag=1.000

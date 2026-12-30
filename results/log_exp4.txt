@@ -1,0 +1,5 @@
+[exp4] honest_0                     final mean=1.000 flagged 0/30
+[exp4] collude_10                   final mean=0.929 flagged 0/30
+[exp4] collude_30                   final mean=0.761 flagged 0/30
+[exp4] collude_60                   final mean=0.511 flagged 13/30
+[exp4] honest_tpa_csp_corrupts_30   final mean=0.991 flagged 0/30

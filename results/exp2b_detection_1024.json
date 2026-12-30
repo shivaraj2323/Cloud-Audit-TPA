@@ -1,0 +1,207 @@
+{
+ "bits": 1024,
+ "n_blocks": 1000,
+ "trials": 1000,
+ "records": [
+  {
+   "frac": 0.01,
+   "k_corrupt": 10,
+   "c": 30,
+   "trials": 1000,
+   "detected": 276,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.26360811038977194,
+   "theory_with_replacement": 0.2602996266117198
+  },
+  {
+   "frac": 0.01,
+   "k_corrupt": 10,
+   "c": 100,
+   "trials": 1000,
+   "detected": 664,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.653072285207994,
+   "theory_with_replacement": 0.6339676587267709
+  },
+  {
+   "frac": 0.01,
+   "k_corrupt": 10,
+   "c": 300,
+   "trials": 1000,
+   "detected": 967,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.9722961746260841,
+   "theory_with_replacement": 0.9509591059287142
+  },
+  {
+   "frac": 0.01,
+   "k_corrupt": 10,
+   "c": 460,
+   "trials": 1000,
+   "detected": 995,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.9979716742180131,
+   "theory_with_replacement": 0.9901782355409698
+  },
+  {
+   "frac": 0.02,
+   "k_corrupt": 20,
+   "c": 30,
+   "trials": 1000,
+   "detected": 436,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.45943434657637794,
+   "theory_with_replacement": 0.4545156806175631
+  },
+  {
+   "frac": 0.02,
+   "k_corrupt": 20,
+   "c": 100,
+   "trials": 1000,
+   "detected": 890,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.8809980814752082,
+   "theory_with_replacement": 0.8673804441052471
+  },
+  {
+   "frac": 0.02,
+   "k_corrupt": 20,
+   "c": 300,
+   "trials": 1000,
+   "detected": 999,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.9992654381522933,
+   "theory_with_replacement": 0.9976674943320486
+  },
+  {
+   "frac": 0.02,
+   "k_corrupt": 20,
+   "c": 460,
+   "trials": 1000,
+   "detected": 1000,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.9999962307738128,
+   "theory_with_replacement": 0.9999079561409822
+  },
+  {
+   "frac": 0.05,
+   "k_corrupt": 50,
+   "c": 30,
+   "trials": 1000,
+   "detected": 811,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.7903186819484658,
+   "theory_with_replacement": 0.7853612360570628
+  },
+  {
+   "frac": 0.05,
+   "k_corrupt": 50,
+   "c": 100,
+   "trials": 1000,
+   "detected": 996,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.9955242090221139,
+   "theory_with_replacement": 0.994079470779666
+  },
+  {
+   "frac": 0.05,
+   "k_corrupt": 50,
+   "c": 300,
+   "trials": 1000,
+   "detected": 1000,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.9999999895930543,
+   "theory_with_replacement": 0.9999997924696652
+  },
+  {
+   "frac": 0.05,
+   "k_corrupt": 50,
+   "c": 460,
+   "trials": 1000,
+   "detected": 1000,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.9999999999999861,
+   "theory_with_replacement": 0.9999999999433945
+  },
+  {
+   "frac": 0.1,
+   "k_corrupt": 100,
+   "c": 30,
+   "trials": 1000,
+   "detected": 966,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.9596504975618985,
+   "theory_with_replacement": 0.9576088417247838
+  },
+  {
+   "frac": 0.1,
+   "k_corrupt": 100,
+   "c": 100,
+   "trials": 1000,
+   "detected": 1000,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.9999853031619732,
+   "theory_with_replacement": 0.9999734386011124
+  },
+  {
+   "frac": 0.1,
+   "k_corrupt": 100,
+   "c": 300,
+   "trials": 1000,
+   "detected": 1000,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 1.0,
+   "theory_with_replacement": 0.9999999999999812
+  },
+  {
+   "frac": 0.1,
+   "k_corrupt": 100,
+   "c": 460,
+   "trials": 1000,
+   "detected": 1000,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 1.0,
+   "theory_with_replacement": 1.0
+  },
+  {
+   "frac": 0.2,
+   "k_corrupt": 200,
+   "c": 30,
+   "trials": 1000,
+   "detected": 1000,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.9988923608343807,
+   "theory_with_replacement": 0.9987620599607147
+  },
+  {
+   "frac": 0.2,
+   "k_corrupt": 200,
+   "c": 100,
+   "trials": 1000,
+   "detected": 1000,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 0.9999999999465762,
+   "theory_with_replacement": 0.9999999997962964
+  },
+  {
+   "frac": 0.2,
+   "k_corrupt": 200,
+   "c": 300,
+   "trials": 1000,
+   "detected": 1000,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 1.0,
+   "theory_with_replacement": 1.0
+  },
+  {
+   "frac": 0.2,
+   "k_corrupt": 200,
+   "c": 460,
+   "trials": 1000,
+   "detected": 1000,
+   "crypto_sampling_agreement": 1000,
+   "theory_exact": 1.0,
+   "theory_with_replacement": 1.0
+  }
+ ]
+}

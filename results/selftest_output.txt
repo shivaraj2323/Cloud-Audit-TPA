@@ -1,0 +1,3 @@
+detection check passed (162 caught, 38 missed, all consistent with sampling)
+naive batch accepts forged pair: True | small-exponent batch accepts: False
+ALL SELF-TESTS PASSED

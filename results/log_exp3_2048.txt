@@ -1,0 +1,5 @@
+[exp3 2048b] rep 1/5 done: U=20 seq 348.3 naive 320.1 smallexp 344.7 ms
+[exp3 2048b] rep 2/5 done: U=20 seq 368.8 naive 322.9 smallexp 339.8 ms
+[exp3 2048b] rep 3/5 done: U=20 seq 298.9 naive 303.8 smallexp 358.3 ms
+[exp3 2048b] rep 4/5 done: U=20 seq 343.7 naive 346.5 smallexp 386.2 ms
+[exp3 2048b] rep 5/5 done: U=20 seq 314.8 naive 347.6 smallexp 412.6 ms
