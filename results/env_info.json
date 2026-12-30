@@ -1,6 +1,6 @@
 {
   "date_utc": "2026-10-22T08:01:02Z",
-  "cpu_model": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+  "cpu_model": "Intel64 Family 6 Model 78 Stepping 3, i7-6600U, 8 GB,GenuineIntel",
   "logical_cpus": 4,
   "threads_used_by_experiments": 1,
   "ram_gib": null,
